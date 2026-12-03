@@ -5,7 +5,6 @@
 #include "media_player.h"
 #include "imu_driver.h"
 #include <WiFi.h>
-#include <qrcode.h>
 #include <time.h>
 
 // ============================================================================
@@ -181,22 +180,7 @@ void renderBizCardScreen() {
     if (bizShowQR) {
         // High-contrast white background for reliable QR scanning on 240x240
         canvas.fillScreen(TFT_WHITE);
-        QRCode qrcode;
-        uint8_t qrcodeData[qrcode_getBufferSize(3)];
-        qrcode_initText(&qrcode, qrcodeData, 3, ECC_LOW, p.url.c_str());
-
-        int scale = 4;
-        int qrSize = qrcode.size * scale;
-        int offX = (240 - qrSize) / 2;
-        int offY = (240 - qrSize) / 2 - 8;
-
-        for (uint8_t y = 0; y < qrcode.size; y++) {
-            for (uint8_t x = 0; x < qrcode.size; x++) {
-                if (qrcode_getModule(&qrcode, x, y)) {
-                    canvas.fillRect(offX + x * scale, offY + y * scale, scale, scale, TFT_BLACK);
-                }
-            }
-        }
+        canvas.qrcode(p.url.c_str(), 40, 28, 160);
         canvas.setTextDatum(MC_DATUM);
         canvas.setTextColor(TFT_BLACK, TFT_WHITE);
         canvas.setFont(&fonts::Font0);

@@ -1,7 +1,7 @@
+#include <LittleFS.h>
 #include "media_player.h"
 #include "app_state.h"
 #include "display_driver.h"
-#include <LittleFS.h>
 #include <AnimatedGIF.h>
 
 static AnimatedGIF gif;
